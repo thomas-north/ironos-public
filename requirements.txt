@@ -1,0 +1,24 @@
+# IronOS Requirements - Python 3.12+
+
+# Web Framework & API
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Database
+sqlmodel>=0.0.22
+
+# Mobile UI Framework
+flet>=0.24.0
+
+# HTTP Client for LLM requests
+httpx>=0.27.0
+
+# Configuration
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+
+# Data Validation - Python 3.12 compatible
+pydantic>=2.9.0
+
+# Date/Time utilities
+python-dateutil>=2.8.2

@@ -1,0 +1,45 @@
+# IronOS Configuration File
+# This file controls the "Swappable Brain" - the LLM provider used for workout generation
+
+llm:
+  # Provider options: "msty", "openai", "runpod"
+  provider: "msty"
+
+  # MSTY Configuration (OpenAI-compatible API)
+  msty:
+    base_url: "http://localhost:1234/v1"
+    model: "llama3.2:3b-instruct-q8_0"
+    temperature: 0.7
+    max_tokens: 2048
+
+  # OpenAI Configuration (Future: Cloud fallback)
+  openai:
+    api_key: "${OPENAI_API_KEY}"  # Load from environment variable
+    model: "gpt-4-turbo-preview"
+    temperature: 0.7
+    max_tokens: 2048
+
+  # RunPod Configuration (Future: Self-hosted cloud)
+  runpod:
+    base_url: "${RUNPOD_BASE_URL}"  # Load from environment variable
+    api_key: "${RUNPOD_API_KEY}"
+    model: "custom-model"
+    temperature: 0.7
+    max_tokens: 2048
+
+# Application Settings
+app:
+  # Backend API
+  backend_host: "0.0.0.0"  # Listen on all interfaces for local network access
+  backend_port: 8000
+
+  # Database
+  database_path: "ironos.db"
+
+  # Workout Generation
+  default_rest_timer: 90  # seconds
+  max_workout_history: 10  # Number of past sessions to include in context
+
+  # Mobile UI
+  theme: "dark"
+  high_contrast: true
